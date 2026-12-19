@@ -1,63 +1,42 @@
-# GMSSS Khundian — School Website Starter Project
+# GMSSS Khundian — school website (Version 8)
 
-A responsive, five-page informational school website built with HTML5, CSS3 and vanilla JavaScript.
+A responsive static website using HTML5, CSS3 and vanilla JavaScript. No additional hosting or backend is required.
 
 ## Pages
-- `index.html` — Home
-- `about.html` — About Us
-- `faculty.html` — Faculty and staff (placeholder profiles)
-- `activities.html` — Activities and gallery (sample SVG illustrations)
-- `academics.html` — Academic resources and contact details
+- `index.html` — Home: welcome slideshow, leadership, school introduction, two-row campus gallery, Principal's message.
+- `about.html` — School profile and CBSE affiliation details.
+- `faculty.html` — Principal and staff categories, with the official teaching staff PDF.
+- `activities.html` — School activities and three photographic galleries.
+- `academics.html` — Academic calendar, additional resource categories, contact information.
+- `mandatory-disclosure.html` — General information and disclosure document tables.
 
-## Run locally
-1. Extract the ZIP file.
-2. Open the folder in Visual Studio Code.
-3. Install the **Live Server** extension.
-4. Right-click `index.html` and select **Open with Live Server**.
-5. Click through all navigation links and test at mobile and desktop widths.
+## Version 6 changes
+The supplied new logo is used on all six pages; its circular emblem is displayed beside the live, readable school name, avoiding the repeated wordmark in the original wide image. The underline extends across the identity text. The five campus photographs are displayed as a three-plus-two grid on desktop; on narrow screens the grid reflows. The photos are not stretched or cropped in the campus grid. The home welcome slideshow remains unchanged.
 
-You can also open `index.html` directly in a browser. Live Server is recommended during editing.
+The About page adds CBSE Affiliation No. 620379 and School Code 44490, as confirmed by the supplied letter, which states that the affiliation period is 1 April 2026 to 31 March 2031. Faculty now shows Shri Hemraj Verma, Principal, with his supplied photograph; teaching staff details are accessible via PDF. Requested editorial notes were removed from the public pages. The academic calendar and five disclosure PDFs are linked in new browser tabs. Remaining resource and disclosure items are marked unavailable rather than using dead links.
 
-## Customise before publishing
-Search the project for phrases such as:
-- `Replace with approved name`
-- `Add approved staff details`
-- `Add official school number`
-- `Add official school email`
-- `Add verified PIN code`
-- `Upload the approved PDF`
+## Preview and deploy
+1. Extract the ZIP into a new folder; keep Version 7 as a backup.
+2. Open `index.html` in Chrome or start a local server from the extracted folder (for example, `python -m http.server 8000`).
+3. Review all six pages on desktop and mobile, and open every PDF. Confirm with school administration that the public documents and staff details are approved for publication.
+4. Upload the **contents** of this folder to the existing `redesign-homepage` branch in GitHub, preserving the `css`, `js`, `images`, and `documents` folders. Commit the changes.
+5. Review the Cloudflare Pages preview and merge to the production branch only after approval. The existing domain and DNS settings do not need to change.
 
-Replace placeholders only with accurate information approved by the school administration.
+## Before publication
+- Obtain approval for the logo, official details, staff information and all public documents.
+- Confirm which links, placeholders and records are still missing. The mandatory disclosure table is not a certification of compliance. Publish all applicable approved disclosures in the prescribed format.
+- Review all images, records and personal information before public release; never publish confidential student data or private information without appropriate authorization.
+- Confirm school approval and appropriate consent for the supplied activity photographs before public display.
+- Keep source and previous ZIP backups.
 
-### Replace the sample gallery
-The files in `images/` are original SVG illustrations used as temporary placeholders. Replace them with school photographs that have been approved for public display. Keep the same filenames or update the image paths in `activities.html`.
+## Updating files
+To replace a PDF, overwrite the corresponding file in `documents/mandatory-disclosure/`, preserving the exact filename, or update every associated link to the new filename. See that folder's README for mappings. To add an additional disclosure, replace its pending status with a working PDF link using the same markup as the existing rows.
 
-### Add PDF documents
-Place approved PDF files in the `documents/` folder, then replace the `href="#"` values in `academics.html`, for example:
-`href="documents/academic-calendar.pdf"`
 
-## Deploy
-This is a static website and does not require Python, a database or a server-side runtime.
+## Version 7 changes
+Contact labels are replaced by accessible location, phone and email symbols on all pages. The school identity uses the authentic campus-garden photograph with a navy contrast overlay; the comma after School is removed from the masthead. The homepage principal heading and profile designation include the requested honorific, while the original signed message text is unchanged. The Activities page includes Digital Awareness and Values & Citizenship plus original photos from all three supplied groups (3 classroom, 5 sports and co-curricular, 4 science). On wider screens each group is a separate vertical column, and on smaller screens they reflow. The SMC PDF is linked from the corresponding disclosure row without modification.
 
-### GitHub Pages
-1. Create a GitHub repository and upload the contents of this folder.
-2. In repository **Settings → Pages**, choose the deployment source/branch as instructed by GitHub.
-3. Wait for the published URL to appear in the Pages settings.
-4. Configure a custom domain only after the school has approved the domain ownership and official website arrangements.
-5. Enable HTTPS when available.
+Before public release, confirm permission to publish identifiable student photographs and the SMC document, which includes student representatives' names. Review the final desktop and mobile layout and all six disclosure PDFs.
 
-Cloudflare Pages is another option for static-site hosting. Follow its current official documentation.
-
-## Before public launch — checklist
-- [ ] Obtain written/appropriate approval from the school administration and relevant department.
-- [ ] Confirm who owns and administers the domain and hosting account.
-- [ ] Verify the school name, designation, address, contact details and all claims.
-- [ ] Replace all sample text and placeholder profiles.
-- [ ] Obtain appropriate consent and approval before publishing identifiable student photographs.
-- [ ] Do not publish student personal data, marks, phone numbers, addresses or sensitive records.
-- [ ] Remove any links that are still placeholders.
-- [ ] Test every page and link on a phone and computer.
-- [ ] Keep a local backup and a copy of the source code.
-
-## Future development
-For online admission, student records or fee payment, plan a separate backend application with authentication, role-based access, secure data handling, backups, security testing and departmental approval. A Python Django + PostgreSQL architecture could be considered at that stage. Do not collect sensitive student information through this static website.
+## Version 8 changes
+The masthead uses the supplied high-resolution `Background3.webp` mountain landscape, saved unchanged as `images/masthead-mountains.webp`. The homepage welcome slideshow and all three Activities galleries rotate automatically every six seconds. Previous, Next, slide numbers, Play and Pause controls have been removed. Each slideshow pauses when hovered or keyboard-focused and follows reduced-motion preferences (activity photos appear as a static list for those visitors). All original campus and activity images and PDF documents are retained. The first classroom photo is titled Digital Library. The five photo Our Campus grid on the homepage remains unchanged.
