@@ -170,14 +170,12 @@
 </div></footer>
 <button class="back-top" type="button" aria-label="Back to top">↑</button>
 <script src="js/script.js?v=8"></script>
-<!-- Special Website Inauguration Confetti Cannon -->
+<!-- Grand Floral Website Inauguration -->
 <script>
 (function () {
 
-    if (
-        new URLSearchParams(window.location.search)
-        .get("inauguration") !== "1"
-    ) return;
+    if (new URLSearchParams(location.search)
+        .get("inauguration") !== "1") return;
 
     function celebrate() {
 
@@ -199,74 +197,229 @@
 
         document.body.appendChild(canvas);
 
-        let width, height, scale;
+        let W, H, scale;
 
         function resize() {
-            width = window.innerWidth;
-            height = window.innerHeight;
+            W = innerWidth;
+            H = innerHeight;
 
             const dpr = Math.min(
-                window.devicePixelRatio || 1, 2
+                devicePixelRatio || 1, 2
             );
 
-            canvas.width = width * dpr;
-            canvas.height = height * dpr;
+            canvas.width = W * dpr;
+            canvas.height = H * dpr;
 
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
             scale = Math.max(
-                0.8, Math.min(1.8, width / 1100)
+                0.85, Math.min(1.5, W / 1200)
             );
         }
 
         resize();
         window.addEventListener("resize", resize);
 
-        const colours = [
-            "#FF3030", "#FF8C00",
-            "#FFD700", "#00C853",
-            "#2979FF", "#D500F9",
-            "#FF4081", "#00BCD4"
+        // Create individual shaded flower petals
+        function drawPetal(c, r, w, light, dark) {
+
+            const g = c.createLinearGradient(
+                0, -r, 0, 0
+            );
+
+            g.addColorStop(0, light);
+            g.addColorStop(1, dark);
+
+            c.fillStyle = g;
+
+            c.beginPath();
+            c.moveTo(0, 0);
+
+            c.bezierCurveTo(
+                -w, -r * 0.35,
+                -w, -r * 0.85,
+                -w * 0.3, -r
+            );
+
+            c.quadraticCurveTo(
+                0, -r * 1.08,
+                w * 0.3, -r
+            );
+
+            c.bezierCurveTo(
+                w, -r * 0.85,
+                w, -r * 0.35,
+                0, 0
+            );
+
+            c.fill();
+        }
+
+        // Generate detailed flower blossoms
+        function makeFlower(type, light, dark) {
+
+            const image = document.createElement("canvas");
+
+            image.width = image.height = 128;
+
+            const c = image.getContext("2d");
+
+            c.translate(64, 64);
+
+            const layers = type === "marigold" ? 4 :
+                           type === "rose" ? 3 : 1;
+
+            for (let l = 0; l < layers; l++) {
+
+                const petals =
+                    type === "marigold" ? 18 - l * 3 :
+                    type === "rose" ? 9 - l * 2 : 12;
+
+                const radius = 53 - l * 12;
+
+                const breadth =
+                    type === "rose" ? 25 - l * 5 :
+                    type === "marigold" ? 13 - l * 2 : 12;
+
+                for (let i = 0; i < petals; i++) {
+
+                    c.save();
+
+                    c.rotate(
+                        i * Math.PI * 2 / petals + l * 0.3
+                    );
+
+                    drawPetal(
+                        c, radius, breadth,
+                        light, dark
+                    );
+
+                    c.restore();
+                }
+            }
+
+            // Flower centre
+            c.beginPath();
+            c.arc(0, 0, type === "daisy" ? 13 : 6,
+                0, Math.PI * 2);
+
+            c.fillStyle =
+                type === "daisy" ? "#E8AA16" : dark;
+
+            c.fill();
+
+            return image;
+        }
+
+        // Standalone falling petal
+        function makePetal(light, dark) {
+
+            const image = document.createElement("canvas");
+
+            image.width = image.height = 128;
+
+            const c = image.getContext("2d");
+
+            c.translate(64, 95);
+            c.rotate(0.35);
+
+            drawPetal(c, 83, 36, light, dark);
+
+            return image;
+        }
+
+        const flowers = [
+
+            makeFlower("marigold", "#FFD93D", "#E67E00"),
+            makeFlower("marigold", "#FFAA29", "#D85A00"),
+
+            makeFlower("rose", "#FF789D", "#B00842"),
+            makeFlower("rose", "#FF5656", "#A60018"),
+
+            makeFlower("daisy", "#FFFDF7", "#D9D7CF"),
+            makeFlower("daisy", "#DDAAFF", "#8C38AC"),
+            makeFlower("daisy", "#FF90BD", "#D62C72")
         ];
 
-        const gold = [
-            "#FFD700", "#FFC107",
-            "#DAA520", "#FFF0A0"
+        const petals = [
+
+            makePetal("#FFCF29", "#E98600"),
+            makePetal("#FF9C27", "#D95A00"),
+            makePetal("#FF759A", "#C81950"),
+            makePetal("#FF4B56", "#AC001C"),
+            makePetal("#FFFDF5", "#D9D5C7"),
+            makePetal("#D8A5FF", "#9242BC")
         ];
 
         const particles = [];
 
-        // Three ceremonial bursts over 10 seconds
+        function randomItem(array) {
+            return array[
+                Math.floor(Math.random() * array.length)
+            ];
+        }
+
+        // Dual flower cannon with three bursts
         [0, 3, 6].forEach(function (wave) {
 
             [-1, 1].forEach(function (side) {
 
-                for (let i = 0; i < 48; i++) {
+                for (let i = 0; i < 45; i++) {
 
-                    const ribbon = Math.random() < 0.32;
-
-                    const palette = ribbon
-                        ? colours
-                        : Math.random() < 0.65
-                            ? gold : colours;
+                    const wholeFlower = Math.random() < 0.50;
 
                     particles.push({
+
+                        rain: false,
+
+                        image: randomItem(
+                            wholeFlower ? flowers : petals
+                        ),
+
                         x: side === 1 ? 0.04 : 0.96,
-                        vx: side * (0.14 + Math.random() * 0.48),
-                        vy: -(0.85 + Math.random() * 0.65),
-                        start: wave + Math.random() * 0.35,
-                        size: 8 + Math.random() * 14,
-                        colour: palette[
-                            Math.floor(Math.random() * palette.length)
-                        ],
-                        ribbon: ribbon,
+
+                        vx: side * (
+                            0.14 + Math.random() * 0.48
+                        ),
+
+                        vy: 0.85 + Math.random() * 0.7,
+
+                        start: wave + Math.random() * 0.4,
+
+                        size: wholeFlower
+                            ? 30 + Math.random() * 32
+                            : 20 + Math.random() * 25,
+
                         angle: Math.random() * Math.PI * 2,
-                        spin: (Math.random() - 0.5) * 7,
-                        phase: Math.random() * Math.PI * 2
+
+                        spin: (Math.random() - 0.5) * 3
                     });
                 }
             });
         });
+
+        // Gentle continuous Pushp Varsha from above
+        for (let i = 0; i < 100; i++) {
+
+            particles.push({
+
+                rain: true,
+
+                image: randomItem(petals),
+
+                x: Math.random(),
+
+                vy: 0.18 + Math.random() * 0.16,
+
+                start: Math.random() * 7,
+
+                size: 18 + Math.random() * 25,
+
+                angle: Math.random() * Math.PI * 2,
+
+                spin: (Math.random() - 0.5) * 3
+            });
+        }
 
         let startTime;
 
@@ -276,11 +429,16 @@
 
             const elapsed = (now - startTime) / 1000;
 
-            ctx.clearRect(0, 0, width, height);
+            ctx.clearRect(0, 0, W, H);
 
             if (elapsed >= 10) {
+
                 canvas.remove();
-                window.removeEventListener("resize", resize);
+
+                window.removeEventListener(
+                    "resize", resize
+                );
+
                 return;
             }
 
@@ -290,67 +448,50 @@
 
                 if (t < 0) return;
 
-                const x = (
-                    p.x + p.vx *
-                    (1 - Math.exp(-0.8 * t)) / 0.8
-                ) * width;
+                let x, y;
 
-                const y = (
-                    1.02 + p.vy * t + 0.42 * t * t
-                ) * height;
+                if (p.rain) {
 
-                if (y > height + 80) return;
+                    x = (
+                        p.x + Math.sin(t * 2 + p.angle) * 0.035
+                    ) * W;
+
+                    y = (-0.07 + p.vy * t) * H;
+
+                } else {
+
+                    x = (
+                        p.x + p.vx *
+                        (1 - Math.exp(-0.8 * t)) / 0.8
+                    ) * W;
+
+                    y = (
+                        1.02 - p.vy * t + 0.42 * t * t
+                    ) * H;
+                }
+
+                if (y > H + 80) return;
+
+                const s = p.size * scale;
 
                 ctx.save();
+
                 ctx.translate(x, y);
+
                 ctx.rotate(p.angle + p.spin * t);
 
                 ctx.globalAlpha = Math.min(
                     1, (10 - elapsed) * 2
                 );
 
-                const s = p.size * scale;
+                ctx.shadowColor = "rgba(0,0,0,0.22)";
+                ctx.shadowBlur = 3;
 
-                if (p.ribbon) {
-
-                    // Colourful curling silk-like ribbons
-                    ctx.strokeStyle = p.colour;
-                    ctx.lineWidth = s * 0.35;
-                    ctx.lineCap = "round";
-                    ctx.beginPath();
-
-                    for (let j = 0; j < 14; j++) {
-
-                        const rx = Math.sin(
-                            j * 0.65 + t * 4 + p.phase
-                        ) * s * 0.6;
-
-                        const ry = (j - 7) * s * 0.42;
-
-                        if (j === 0) {
-                            ctx.moveTo(rx, ry);
-                        } else {
-                            ctx.lineTo(rx, ry);
-                        }
-                    }
-
-                    ctx.stroke();
-
-                } else {
-
-                    // Rotating golden and coloured confetti
-                    ctx.scale(
-                        0.25 + 0.75 * Math.abs(
-                            Math.cos(t * 6 + p.phase)
-                        ), 1
-                    );
-
-                    ctx.fillStyle = p.colour;
-
-                    ctx.fillRect(
-                        -s / 2, -s / 3, s, s * 0.65
-                    );
-                }
+                ctx.drawImage(
+                    p.image,
+                    -s / 2, -s / 2,
+                    s, s
+                );
 
                 ctx.restore();
             });
