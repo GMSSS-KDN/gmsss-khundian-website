@@ -578,3 +578,22 @@ img { max-width: 100%; display: block; }
     border-radius: 50%;
     background: transparent;
 }
+
+
+/* Responsive layout for large displays */
+@media (min-width: 1201px) {
+    .container {
+        width: 96%;
+        max-width: none;
+        margin-inline: auto;
+    }
+
+    .school-header .brand-name {
+        max-width: none;
+    }
+
+    .portrait {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+}
